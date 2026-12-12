@@ -58,15 +58,18 @@ test("the inline playback controller steps, pauses via Escape, and returns focus
   tick();
   assert.equal(nodes.tape.scrollTop, 65);
   assert.equal(nodes.progress.textContent, "2 / 3 messages");
+  assert.equal(nodes.play.attributes.get("data-playing"), "true");
   assert.equal(nodes.announcement.textContent, "Kupobot: A reply");
   let handled = false;
   nodes.document.handlers.get("keydown")({ key: "Escape", preventDefault() { handled = true; } });
   assert.equal(handled, true);
   assert.equal(timers.size, 0);
   assert.equal(nodes.state.textContent, "Paused");
+  assert.equal(nodes.play.attributes.get("data-playing"), "false");
   nodes.next.focus();
   nodes.next.handlers.get("click")();
   assert.equal(nodes.state.textContent, "End of tape");
+  assert.equal(nodes.progress.attributes.get("style"), "--elapsed:100%");
   assert.equal(document.activeElement, nodes.restart);
   nodes.restart.handlers.get("click")();
   assert.equal(nodes.progress.textContent, "1 / 3 messages");
